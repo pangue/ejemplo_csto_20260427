@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Dashboard profesional con métricas en tiempo real y diseño de tendencia">
+  <title>NexusCore | Dashboard Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR MODERNA -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">
+          <i class="fas fa-cube"></i>
+        </div>
+        <span class="logo-text">Nexus<span>Core</span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active" data-tab="dashboard">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+            <div class="nav-indicator"></div>
+          </li>
+          <li class="nav-item" data-tab="analytics">
+            <i class="fas fa-chart-pie"></i>
+            <span>Analytics</span>
+          </li>
+          <li class="nav-item" data-tab="projects">
+            <i class="fas fa-diagram-project"></i>
+            <span>Proyectos</span>
+          </li>
+          <li class="nav-item" data-tab="team">
+            <i class="fas fa-users"></i>
+            <span>Equipo</span>
+          </li>
+          <li class="nav-item" data-tab="settings">
+            <i class="fas fa-sliders-h"></i>
+            <span>Configuración</span>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <img src="https://ui-avatars.com/api/?background=6366f1&color=fff&rounded=true&bold=true&size=40&name=AM" alt="Avatar" class="user-avatar">
+          <div class="user-info">
+            <p class="user-name">Ana Martínez</p>
+            <p class="user-role">Product Designer</p>
+          </div>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header class="content-header">
+        <div class="header-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar proyectos, tareas o miembros...">
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn"><i class="far fa-bell"></i><span class="badge">3</span></button>
+          <button class="icon-btn"><i class="fas fa-moon"></i></button>
+          <button class="primary-btn"><i class="fas fa-plus"></i> Nuevo proyecto</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD VIEW (default) -->
+      <div id="dashboard-view" class="view-pane active">
+        <!-- WELCOME BANNER GLASS -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h1>Bienvenida de nuevo, Ana <i class="fas fa-hand-peace"></i></h1>
+            <p>Aquí tienes el resumen de rendimiento de esta semana. Todo va sobre objetivo.</p>
+          </div>
+          <div class="banner-stats">
+            <div class="stat-chip">
+              <i class="fas fa-calendar-week"></i> <span>Últimos 7 días</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Ingresos totales</span>
+              <i class="fas fa-arrow-up trend-up"></i>
+            </div>
+            <div class="kpi-value">$48,290</div>
+            <div class="kpi-footer">+12.5% vs mes anterior</div>
+            <div class="kpi-progress"><div class="progress-fill" style="width: 78%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Usuarios activos</span>
+              <i class="fas fa-arrow-up trend-up"></i>
+            </div>
+            <div class="kpi-value">3,842</div>
+            <div class="kpi-footer">+8.2% vs mes anterior</div>
+            <div class="kpi-progress"><div class="progress-fill" style="width: 64%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Tasa de conversión</span>
+              <i class="fas fa-arrow-down trend-down"></i>
+            </div>
+            <div class="kpi-value">2.42%</div>
+            <div class="kpi-footer">-0.3% vs mes anterior</div>
+            <div class="kpi-progress"><div class="progress-fill" style="width: 48%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span>Proyectos activos</span>
+              <i class="fas fa-arrow-up trend-up"></i>
+            </div>
+            <div class="kpi-value">24</div>
+            <div class="kpi-footer">+3 en esta semana</div>
+            <div class="kpi-progress"><div class="progress-fill" style="width: 82%"></div></div>
+          </div>
+        </div>
+
+        <!-- CHARTS + ACTIVITY ROW -->
+        <div class="analytics-row">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Rendimiento mensual</h3>
+              <i class="fas fa-ellipsis-h"></i>
+            </div>
+            <canvas id="revenueChart" width="400" height="200" style="max-width:100%; height:auto;"></canvas>
+          </div>
+          <div class="card recent-activity">
+            <div class="card-header">
+              <h3>Actividad reciente</h3>
+              <a href="#">Ver todo <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon green"><i class="fas fa-check"></i></div>
+                <div><p><strong>Task completada</strong> - Prototipo finalizado</p><small>Hace 10 min</small></div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon blue"><i class="fas fa-comment"></i></div>
+                <div><p><strong>Carlos comentó</strong> en el diseño de UI</p><small>Hace 1 hora</small></div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon purple"><i class="fas fa-user-plus"></i></div>
+                <div><p><strong>Nuevo miembro</strong> - Laura se unió al equipo</p><small>Hace 3 horas</small></div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon orange"><i class="fas fa-chart-line"></i></div>
+                <div><p><strong>Métrica alcanzada</strong> - 10k visitas únicas</p><small>Ayer</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT TABLE -->
+        <div class="card projects-table-wrapper">
+          <div class="card-header">
+            <h3>Proyectos en curso</h3>
+            <button class="ghost-btn">Ver todos</button>
+          </div>
+          <div class="table-responsive">
+            <table class="projects-table">
+              <thead>
+                <tr><th>Proyecto</th><th>Lider</th><th>Estado</th><th>Progreso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Landing Page Redesign</td><td>Ana M.</td><td><span class="status active">En progreso</span></td><td><div class="progress-bar"><div style="width:70%"></div></div>70%</td></tr>
+                <tr><td>App Móvil UX Audit</td><td>Carlos R.</td><td><span class="status pending">Revisión</span></td><td><div class="progress-bar"><div style="width:45%"></div></div>45%</td></tr>
+                <tr><td>Dashboard Analytics</td><td>Laura G.</td><td><span class="status completed">Completado</span></td><td><div class="progress-bar"><div style="width:100%"></div></div>100%</td></tr>
+                <tr><td>Estrategia Contenido</td><td>Sofía M.</td><td><span class="status active">En progreso</span></td><td><div class="progress-bar"><div style="width:30%"></div></div>30%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTHER VIEWS (placeholder content) -->
+      <div id="analytics-view" class="view-pane">
+        <div class="card empty-state"><i class="fas fa-chart-simple"></i><h3>Analytics avanzado</h3><p>Próximamente: métricas predictivas y cohortes.</p></div>
+      </div>
+      <div id="projects-view" class="view-pane">
+        <div class="card empty-state"><i class="fas fa-diagram-project"></i><h3>Gestión de proyectos</h3><p>Administra todos tus proyectos desde este panel.</p></div>
+      </div>
+      <div id="team-view" class="view-pane">
+        <div class="card empty-state"><i class="fas-users-view"></i><h3>Equipo colaborativo</h3><p>Próximamente perfiles y roles avanzados.</p></div>
+      </div>
+      <div id="settings-view" class="view-pane">
+        <div class="card empty-state"><i class="fas fa-sliders-h"></i><h3>Configuración</h3><p>Personaliza tu experiencia y preferencias.</p></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
